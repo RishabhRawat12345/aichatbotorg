@@ -1,18 +1,21 @@
 # pyrefly: ignore [missing-import]
+from bcrypt import gensalt
 import bcrypt
+# pyrefly: ignore [missing-import]
 from flask import jsonify, request
 from Schema.userValidate import UserSchema
 from Config.db import User,db
-
+import bcrypt
 def UserSignup():
     data=request.get_json()
     userdata=UserSchema(**data)
     name=userdata.Name
-    email_Address=userdata.Email_Address
+    email_Adress=userdata.Email_Address
     phone_No=userdata.Phone_No
     role=userdata.role
     password=userdata.password
      
+
     password_byte=password.encode("utf-8")
 
     new_pass=bcrypt.hashpw(password_byte,bcrypt.gensalt())
@@ -27,7 +30,7 @@ def UserSignup():
 
     new_user=User(
         Name=name,
-        Email_Address=email_Address,
+        Email_Address=email_Adress,
         Phone_No=phone_No,
         role=role,
         password=new_pass
@@ -44,7 +47,8 @@ def UserSignin():
     existing_user=User.query.filter_by(
         Email_Address=new_data.Email_Address
     ).first()
-
+    if(existing_user.role=="group_lead"):
+        data=True
     if not existing_user:
         return jsonify({"message": "invalid email or password"}), 401
 
@@ -64,5 +68,6 @@ def UserSignin():
             "Email_Address": existing_user.Email_Address,
             "Phone_No": existing_user.Phone_No,
             "role": existing_user.role,
+            "data":data,
         },
     }), 200

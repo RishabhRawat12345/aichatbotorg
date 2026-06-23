@@ -2,6 +2,8 @@
 from flask import Flask
 from Config.db import dbConnect
 from router.UserRouter import User_bp
+from router.AdminRouter import Admin_bp
+from extensions import socketio
 
 def create_app():
     app=Flask(__name__)
@@ -14,9 +16,11 @@ def create_app():
       return "welcome"
 
     app.register_blueprint(User_bp)
+    app.register_blueprint(Admin_bp)
+    socketio.init_app(app)
     return app
 
 app = create_app()
 
 if __name__=="__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    socketio.run(app, host="0.0.0.0", port=5000, debug=True, allow_unsafe_werkzeug=True)

@@ -24,7 +24,7 @@ def AdminControl():
 
         db.session.add(new_admin)
         db.session.commit()
-
+        chat_data=True
         # Automatically store notifications for all recipients
         send_notifications(new_admin)
 
@@ -39,8 +39,11 @@ def AdminControl():
                 "Date_Comp": new_admin.Date_Comp,
                 "status": new_admin.status,
                 "peoples": new_admin.peoples,
-                "group_lead": new_admin.group_lead
+                "group_lead": new_admin.group_lead,
+                "chat_data":chat_data
             }
         }), 201
     except Exception as e:
         return jsonify({"message": f"Error: {str(e)}"}), 400
+
+

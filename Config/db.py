@@ -92,3 +92,6 @@ def dbConnect(app):
         db.create_all()
 
     return True
+
+
+# adding the test data

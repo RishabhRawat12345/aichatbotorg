@@ -24,6 +24,7 @@ class Admin(db.Model):
     File = db.Column(db.String(200), nullable=True)
     Link = db.Column(db.String(200), nullable=True)
     Date_Comp = db.Column(db.String(100), nullable=True)
+    repo=db.Column(db.String(100),nullable=True)
     status = db.Column(db.String(100), nullable=True)
     peoples = db.Column(db.String(200), nullable=True)
     group_lead = db.Column(db.String(200), nullable=True)
@@ -79,6 +80,14 @@ class Notification(db.Model):
     def __repr__(self):
         return f"<Notification {self.id}>"
 
+class Chat_Model(db.Model):
+    id=db.Column(db.Integer,primary_key=True)
+    message=db.Column(db.String(200),nullable=False)
+    SenderName=db.Column(db.String(10),nullable=False)
+    Date=db.Column(db.String(10),nullable=False)
+    
+    def __repr__(self):
+        return f"<Chat{self.id}>"
 def dbConnect(app):
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
         "DATABASE_URL",

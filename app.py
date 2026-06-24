@@ -3,6 +3,7 @@ from flask import Flask
 from Config.db import dbConnect
 from router.UserRouter import User_bp
 from router.AdminRouter import Admin_bp
+from router.GitRouter import Git_bp
 from extensions import socketio
 
 def create_app():
@@ -17,6 +18,7 @@ def create_app():
 
     app.register_blueprint(User_bp)
     app.register_blueprint(Admin_bp)
+    app.register_blueprint(Git_bp)
     socketio.init_app(app)
     return app
 
